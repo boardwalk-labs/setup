@@ -39,7 +39,7 @@ and run it; otherwise fall back to `npx @boardwalk-labs/cli setup`.
 
 ## The Boardwalk repos
 
-- [`cli`](https://github.com/boardwalk-labs/cli) — `boardwalk`: scaffold, validate, run locally, deploy
+- [`cli`](https://github.com/boardwalk-labs/cli) — `boardwalk`: scaffold, validate, deploy, run
 - [`plugins`](https://github.com/boardwalk-labs/plugins) — coding-agent skills + the control-plane MCP server
 - [`sdk-typescript`](https://github.com/boardwalk-labs/sdk-typescript) — `@boardwalk-labs/workflow`, the API a workflow imports
 
