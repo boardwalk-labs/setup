@@ -1,5 +1,5 @@
 {
-  "name": "setup-boardwalk",
+  "name": "@boardwalk-labs/setup",
   "version": "0.1.0",
   "description": "One command to get set up with Boardwalk: installs the CLI and wires up your coding agent.",
   "license": "MIT",

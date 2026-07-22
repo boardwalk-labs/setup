@@ -1,9 +1,9 @@
-# setup-boardwalk
+# @boardwalk-labs/setup
 
 One command to get set up with [Boardwalk](https://boardwalk.sh):
 
 ```sh
-npx setup-boardwalk
+npx @boardwalk-labs/setup
 ```
 
 It installs the [`boardwalk` CLI](https://github.com/boardwalk-labs/cli) if you don't have it, then
@@ -26,12 +26,12 @@ boardwalk setup
 ## What this package is
 
 A tiny, dependency-free launcher. All the real logic lives in the CLI's `boardwalk setup` command, so
-there's one tested code path whether you arrive via `npx setup-boardwalk` or `boardwalk setup`. Any
+there's one tested code path whether you arrive via `npx @boardwalk-labs/setup` or `boardwalk setup`. Any
 arguments you pass are forwarded, e.g.:
 
 ```sh
-npx setup-boardwalk --harness claude-code --yes   # non-interactive
-npx setup-boardwalk --print-only                  # show the plan, run nothing
+npx @boardwalk-labs/setup --harness claude-code --yes   # non-interactive
+npx @boardwalk-labs/setup --print-only                  # show the plan, run nothing
 ```
 
 Resolution order: run `boardwalk` if it's on `PATH`; otherwise `npm install -g @boardwalk-labs/cli`

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 
-// `setup-boardwalk` — the one-command entry point. It is intentionally tiny and dependency-free: its
-// only job is to make sure the Boardwalk CLI is on the machine and then hand off to `boardwalk setup`,
-// which does all the real work (log in, detect your coding agent, install its plugin + skills + wire
-// the control-plane MCP server). Keeping the logic in the CLI means one tested code path — this shim
-// exists only so `npx setup-boardwalk` works before the CLI is installed.
+// `@boardwalk-labs/setup` — the one-command entry point. It is intentionally tiny and
+// dependency-free: its only job is to make sure the Boardwalk CLI is on the machine and then hand off
+// to `boardwalk setup`, which does all the real work (log in, detect your coding agent, install its
+// plugin + skills + wire the control-plane MCP server). Keeping the logic in the CLI means one tested
+// code path — this shim exists only so `npx @boardwalk-labs/setup` works before the CLI is installed.
 //
 // Resolution order:
 //   1. `boardwalk` already on PATH → run `boardwalk setup` directly.

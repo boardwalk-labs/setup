@@ -1,9 +1,10 @@
-# Publish `setup-boardwalk` to npm with provenance on a version tag (v0.1.0 -> setup-boardwalk@0.1.0).
+# Publish `@boardwalk-labs/setup` to npm with provenance on a version tag
+# (v0.1.0 -> @boardwalk-labs/setup@0.1.0).
 #
 # Auth: npm Trusted Publishing via GitHub OIDC (no stored token). Configure the trusted publisher for
-# `setup-boardwalk` on npmjs.com: org boardwalk-labs, repo boardwalk-labs/setup, workflow
-# .github/workflows/release.yml. A brand-new package name must have this configured (or be bootstrapped
-# with a one-time manual `npm publish`) before the first tagged release can publish.
+# `@boardwalk-labs/setup` on npmjs.com: org boardwalk-labs, repo boardwalk-labs/setup, workflow
+# .github/workflows/release.yml. Configure it once (or bootstrap the first version with a manual
+# `npm publish --access public`) before the first tagged release can publish.
 
 name: Release
 
