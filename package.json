@@ -1,0 +1,36 @@
+{
+  "name": "setup-boardwalk",
+  "version": "0.1.0",
+  "description": "One command to get set up with Boardwalk: installs the CLI and wires up your coding agent.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boardwalk-labs/setup.git"
+  },
+  "homepage": "https://boardwalk.sh",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "setup-boardwalk": "bin/setup-boardwalk.js"
+  },
+  "files": [
+    "bin",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "boardwalk",
+    "setup",
+    "wizard",
+    "install",
+    "cli",
+    "agents",
+    "workflows"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

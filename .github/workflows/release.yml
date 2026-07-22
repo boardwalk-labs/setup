@@ -1,0 +1,38 @@
+# Publish `setup-boardwalk` to npm with provenance on a version tag (v0.1.0 -> setup-boardwalk@0.1.0).
+#
+# Auth: npm Trusted Publishing via GitHub OIDC (no stored token). Configure the trusted publisher for
+# `setup-boardwalk` on npmjs.com: org boardwalk-labs, repo boardwalk-labs/setup, workflow
+# .github/workflows/release.yml. A brand-new package name must have this configured (or be bootstrapped
+# with a one-time manual `npm publish`) before the first tagged release can publish.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm --provenance (Trusted Publishing)
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Tag must match package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "tag $GITHUB_REF_NAME != package.json $PKG_VERSION" >&2
+            exit 1
+          fi
+      - run: node --test
+      # Trusted Publishing needs npm >= 11.5.1; node 24's bundled npm may be older. Pin to the 11.x
+      # line: npm 12 ships a broken provenance path (`Cannot find module 'sigstore'`).
+      - run: npm install -g npm@^11.5.1
+      - run: npm publish --provenance --access public
